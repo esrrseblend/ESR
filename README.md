@@ -1,33 +1,23 @@
 # ESR
 
-ESR is a personal userscript launcher for an ESR service running on your home network. This repository contains the installation page and userscript only. It does not contain the ESR service, a login flow, or any authentication implementation.
+ESR provides a userscript button that sends the current page to the ESR link processor.
 
-## Install
+## Install and use
 
-1. Start the ESR service on your home network at `http://10.0.0.137:3000/`.
-2. Open this repository's installation page in Stay.
-3. Choose **Install ESR Userscript** and approve the userscript installation.
-4. Visit a page you want to send to ESR and choose **Bypass with ESR**.
+1. Open the [installation page](https://esr.lol/) in Stay or another userscript manager.
+2. Install the ESR userscript.
+3. On a page you want to process, click **Bypass with ESR**.
+4. ESR opens with the page URL filled in and asks you to complete Turnstile verification.
+5. Review the destination and choose **Open destination** if you want to visit it.
 
-The service must be reachable at the address hard-coded in `esr.user.js`. Change the `destination` URL in that file if your service uses another address, then reinstall or update the userscript.
+The userscript sends the page URL only when you click its button. It opens the service at https://esr.lol/. Install the latest script again from the installation page to update it.
 
 ## Request flow
 
-The userscript adds a button to pages. Clicking it opens the ESR service in a new tab and passes the current page address in the `url` query parameter:
+The userscript opens ESR with the current address in the url query parameter. The ESR web app reads that value, fills the form, and starts the verification flow. After Turnstile succeeds, the app sends the URL and short-lived Turnstile token to POST /api/bypass. The server verifies the token with Cloudflare, validates the URL, checks network addresses, and follows a bounded number of redirects.
 
-```
-http://10.0.0.137:3000/?url=<encoded-current-page-url>
-```
+This repository contains the installation page and userscript. The server implementation is maintained separately. There is no user login or password handling in this repository.
 
-This repository does not define what the service does with that parameter. The service implementation is needed to document or verify the rest of the flow.
+## Privacy and security
 
-## Credentials and security
-
-This repository does not collect, store, or send usernames, passwords, API keys, cookies, sessions, or tokens. It has no authentication checks. Anyone who can reach the service may be able to submit requests unless the service enforces access controls.
-
-The page address is sent to the service in the query string over HTTP. Query strings can be recorded in browser history and server logs, and HTTP does not encrypt traffic. Avoid sending URLs that contain private data. Use this only on a trusted home network. For stronger protection, the service needs HTTPS and server-side authentication; those changes must be made in the service repository.
-
-## Files
-
-- `index.html`: installation page.
-- `esr.user.js`: userscript that adds the ESR button.
+The page URL is sent to esr.lol only after you click the button. URLs can contain private query values, so avoid sending links with passwords, access tokens, or other private data. The request uses HTTPS. The userscript does not have an automatic remote update setting.
