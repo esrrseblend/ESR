@@ -2,14 +2,13 @@
 // @name         ESR Bypass Userscript
 // @namespace    https://esr.local/
 // @version      1.1.0
-// @description  Open the current link in ESR for bypassing supported redirects.
-// @author       ESR
+// @description  Send the current link to ESR for redirect processing.
 // @match        http://*/*
 // @match        https://*/*
-// @exclude      https://esr.lol/*
+// @exclude      https://esr-jwr8.onrender.com/*
 // @exclude      http://10.0.0.137:3000/*
-// @exclude      http://127.0.0.1:3000/*
 // @exclude      http://localhost:3000/*
+// @exclude      http://127.0.0.1:3000/*
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==
@@ -44,7 +43,7 @@
     button.innerHTML = '<span class="logo">E</span><span>Bypass with ESR</span>';
 
     button.addEventListener("click", () => {
-        const destination = new URL("https://esr.lol/");
+        const destination = new URL("https://esr-jwr8.onrender.com/");
         destination.searchParams.set("url", window.location.href);
         window.open(destination.toString(), "_blank", "noopener,noreferrer");
     });

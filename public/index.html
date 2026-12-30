@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0c12">
+    <meta name="description" content="ESR - A straightforward public link processing tool.">
+    <title>ESR - Link Processing</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script src="/assets/js/app.js" defer></script>
+</head>
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="ESR home">
+            <span class="brand-mark">E</span>
+            <span>ESR</span>
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="nav-active" href="#home">Home</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#features">Features</a>
+            <a href="/esr.user.js">Install userscript</a>
+        </nav>
+
+        <a class="header-action" href="#tool">Open tool <span>&rarr;</span></a>
+    </header>
+
+    <main id="home">
+        <section class="hero">
+            <div class="hero-badge">
+                <span class="live-dot"></span>
+                ESR LINK PROCESSING
+            </div>
+
+            <h1>
+                Your link.<br>
+                <span>Its destination.</span>
+            </h1>
+
+            <p class="hero-description">
+                A straightforward way to follow public redirects
+                and see where a link leads.
+            </p>
+
+            <div class="hero-details">
+                <span><i></i> Simple to use</span>
+                <span><i></i> Clear results</span>
+                <span><i></i> No unnecessary clutter</span>
+            </div>
+        </section>
+
+        <section class="tool-section" id="tool">
+            <div class="tool-topline">
+                <div>
+                    <span class="section-kicker">LINK PROCESSOR</span>
+                    <h2>Enter your link</h2>
+                </div>
+                <span class="tool-version">ESR / WEB</span>
+            </div>
+
+            <form id="bypassForm" class="link-panel">
+                <label for="urlInput">LINK ADDRESS</label>
+
+                <div class="input-row">
+                    <div class="input-wrap">
+                        <span class="input-symbol">&#8599;</span>
+                        <input
+                            id="urlInput"
+                            type="url"
+                            placeholder="https://example.com/link"
+                            autocomplete="url"
+                            autocapitalize="none"
+                            spellcheck="false"
+                            inputmode="url"
+                            required
+                        >
+                    </div>
+
+                    <button type="button" class="utility-button" id="pasteButton">Paste</button>
+                    <button type="button" class="utility-button clear-button" id="clearButton">Clear</button>
+                </div>
+
+                <div id="turnstileWidget" class="turnstile-widget"></div>
+
+                <button class="submit-button" id="bypassButton" type="submit">
+                    <span id="buttonText">Process link</span>
+                    <span class="submit-arrow">&rarr;</span>
+                </button>
+            </form>
+
+            <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+
+            <section id="resultCard" class="result-card" aria-live="polite" hidden>
+                <div class="result-heading">
+                    <span class="result-indicator"></span>
+                    <span id="resultHeading">DESTINATION FOUND</span>
+                </div>
+
+                <a
+                    id="destinationLink"
+                    class="destination"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                ></a>
+
+                <div class="result-meta">
+                    <div class="result-detail">
+                        <span class="result-detail-label">HTTP STATUS</span>
+                        <strong id="httpStatus">—</strong>
+                    </div>
+                    <div class="result-detail">
+                        <span class="result-detail-label">REDIRECTS</span>
+                        <strong id="redirectCount">—</strong>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="copyButton" class="copy-button" type="button">Copy destination</button>
+                    <a
+                        id="openButton"
+                        class="open-button"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Open destination &#8599;</a>
+                </div>
+            </section>
+
+            <div class="tool-footnote">
+                <span>HTTP / HTTPS</span>
+                <span class="footnote-divider"></span>
+                <span>Public redirect processing</span>
+            </div>
+        </section>
+
+        <section class="how-section" id="how-it-works">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">THE PROCESS</span>
+                    <h2>Three steps. That's it.</h2>
+                </div>
+                <p>No complicated setup. Just enter a link and get your result.</p>
+            </div>
+
+            <div class="steps-grid">
+                <article class="step-card">
+                    <div class="step-top">
+                        <span class="step-number">01</span>
+                        <span class="step-icon">&#8599;</span>
+                    </div>
+                    <h3>Enter a link</h3>
+                    <p>Paste a public HTTP or HTTPS redirect URL into the processor.</p>
+                </article>
+
+                <article class="step-card">
+                    <div class="step-top">
+                        <span class="step-number">02</span>
+                        <span class="step-icon">&#10003;</span>
+                    </div>
+                    <h3>Verify and process</h3>
+                    <p>Complete the verification when requested. ESR follows supported public redirects.</p>
+                </article>
+
+                <article class="step-card">
+                    <div class="step-top">
+                        <span class="step-number">03</span>
+                        <span class="step-icon">&#8594;</span>
+                    </div>
+                    <h3>View the result</h3>
+                    <p>See the resulting destination and copy it or open it.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="features-section" id="features">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">BUILT WITH PURPOSE</span>
+                    <h2>Nothing you don't need.</h2>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <article class="feature-card feature-main">
+                    <span class="feature-icon">&#9672;</span>
+                    <div>
+                        <h3>Focused processing</h3>
+                        <p>One job, one interface. ESR keeps the process centered around the link and its destination.</p>
+                    </div>
+                    <span class="feature-decoration">ESR</span>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-icon">&#9889;</span>
+                    <h3>Simple workflow</h3>
+                    <p>Paste, process and view the destination without unnecessary steps.</p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-icon">&#9673;</span>
+                    <h3>Security-conscious</h3>
+                    <p>URL validation and network safeguards help protect the processing service.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a class="footer-brand" href="/">ESR<span>.</span></a>
+        <span>Link processing, kept simple.</span>
+        <span>&copy; <span id="year"></span> ESR</span>
+    </footer>
+</body>
+</html>
