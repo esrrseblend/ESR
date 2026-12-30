@@ -1,6 +1,6 @@
 const { test, afterEach } = require("node:test");
 const assert = require("node:assert/strict");
-const { verifyTurnstile } = require("../src/middleware/turnstile");
+const { verifyTurnstile, verifyTurnstileDetailed } = require("../src/middleware/turnstile");
 
 const originalFetch = global.fetch;
 const originalEnv = {
@@ -137,4 +137,51 @@ test("rejects tokens exceeding the length limit", async () => {
     configureEnvironment();
 
     assert.equal(await verifyTurnstile("a".repeat(2049)), false);
+});
+
+
+test("reports an actionable hostname mismatch reason", async () => {
+    configureEnvironment();
+    global.fetch = async () => ({
+        ok: true,
+        json: async () => ({
+            success: true,
+            hostname: "wrong.example",
+            action: "esr_bypass"
+        })
+    });
+
+    assert.deepEqual(await verifyTurnstileDetailed("test-token"), {
+        success: false,
+        reason: "hostname_mismatch"
+    });
+});
+
+test("returns only sanitized Siteverify error codes", async () => {
+    configureEnvironment();
+    global.fetch = async () => ({
+        ok: true,
+        json: async () => ({
+            success: false,
+            "error-codes": ["timeout-or-duplicate", "secret=do-not-show", "invalid-input-response"]
+        })
+    });
+
+    assert.deepEqual(await verifyTurnstileDetailed("test-token"), {
+        success: false,
+        reason: "siteverify_rejected",
+        codes: ["timeout-or-duplicate", "invalid-input-response"]
+    });
+});
+
+test("reports Siteverify network outages separately", async () => {
+    configureEnvironment();
+    global.fetch = async () => {
+        throw new Error("Network unavailable");
+    };
+
+    assert.deepEqual(await verifyTurnstileDetailed("test-token"), {
+        success: false,
+        reason: "siteverify_unavailable"
+    });
 });
