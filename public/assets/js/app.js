@@ -207,7 +207,6 @@ function loadTurnstile() {
   script.id = "esr-turnstile-script";
   script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
   script.async = true;
-  script.defer = true;
   script.addEventListener("load", () => {
     turnstileLoading = false;
     renderTurnstile();
