@@ -146,7 +146,11 @@ async function processLink(token) {
 }
 
 async function renderTurnstile() {
-  if (turnstileWidgetId !== null || !window.turnstile) return;
+  if (!window.turnstile) return;
+  if (turnstileWidgetId !== null) {
+    window.turnstile.reset(turnstileWidgetId);
+    return;
+  }
   try {
     const response = await fetch("/api/config", { cache: "no-store" });
     if (!response.ok) throw new Error("Could not load verification settings.");
@@ -197,15 +201,13 @@ function loadTurnstile() {
   }
   if (turnstileLoading) return;
   turnstileLoading = true;
-  let script = document.getElementById("esr-turnstile-script");
-  if (!script) {
-    script = document.createElement("script");
-    script.id = "esr-turnstile-script";
-    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    script.async = true;
-    script.defer = true;
-    document.head.appendChild(script);
-  }
+  const previousScript = document.getElementById("esr-turnstile-script");
+  if (previousScript) previousScript.remove();
+  const script = document.createElement("script");
+  script.id = "esr-turnstile-script";
+  script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  script.async = true;
+  script.defer = true;
   script.addEventListener("load", () => {
     turnstileLoading = false;
     renderTurnstile();
@@ -216,6 +218,7 @@ function loadTurnstile() {
     turnstileContainer.hidden = true;
     setStatus("Could not load Cloudflare verification. Check that challenges.cloudflare.com is allowed, then reload.", true);
   }, { once: true });
+  document.head.appendChild(script);
 }
 
 function getValidInput() {
