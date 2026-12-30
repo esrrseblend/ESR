@@ -1,23 +1,46 @@
 # ESR
 
-ESR provides a userscript button that sends the current page to the ESR link processor.
+ESR follows public HTTP and HTTPS redirects and shows the final destination.
 
-## Install and use
+## Run ESR
 
-1. Open the [installation page](https://esr.lol/) in Stay or another userscript manager.
-2. Install the ESR userscript.
-3. On a page you want to process, click **Bypass with ESR**.
-4. ESR opens with the page URL filled in and asks you to complete Turnstile verification.
-5. Review the destination and choose **Open destination** if you want to visit it.
+1. Install Node.js 18 or newer.
+2. Install dependencies with npm install.
+3. Copy .env.example to .env.
+4. Set the Cloudflare Turnstile site key, secret key, and the exact public hostname in .env.
+5. Start the server with npm start.
 
-The userscript sends the page URL only when you click its button. It opens the service at https://esr.lol/. Install the latest script again from the installation page to update it.
+The server requires all three Turnstile settings when NODE_ENV=production. Keep .env private; it is ignored by Git. Never put the Turnstile secret in frontend code.
+
+## Use ESR
+
+Open the ESR site and paste a link, or install the userscript from Install userscript. On a supported page, choose Bypass with ESR. The userscript opens ESR with the page address in the url parameter. ESR fills the form, starts Turnstile verification, and processes the link after verification succeeds. Review the destination and choose Open destination if you want to visit it.
+
+The userscript currently targets https://esr-jwr8.onrender.com/. Change that URL in public/esr.user.js if the deployed ESR site uses another hostname.
 
 ## Request flow
 
-The userscript opens ESR with the current address in the url query parameter. The ESR web app reads that value, fills the form, and starts the verification flow. After Turnstile succeeds, the app sends the URL and short-lived Turnstile token to POST /api/bypass. The server verifies the token with Cloudflare, validates the URL, checks network addresses, and follows a bounded number of redirects.
+The browser sends POST /api/bypass with the URL and a short-lived Turnstile response token. The server verifies the token with Cloudflare, checks the URL, resolves each host to public IP addresses, and follows a bounded number of redirects. It returns the destination, final HTTP status, and redirect count.
 
-This repository contains the installation page and userscript. The server implementation is maintained separately. There is no user login or password handling in this repository.
+Turnstile is bot protection, not a user account system. ESR does not collect or store user passwords or login tokens.
 
-## Privacy and security
+## Configuration
 
-The page URL is sent to esr.lol only after you click the button. URLs can contain private query values, so avoid sending links with passwords, access tokens, or other private data. The request uses HTTPS. The userscript does not have an automatic remote update setting.
+- NODE_ENV: development, test, or production.
+- PORT: HTTP port; defaults to 3000.
+- APP_NAME, APP_VERSION: display metadata.
+- TURNSTILE_SITE_KEY: public key used by the browser widget.
+- TURNSTILE_SECRET_KEY: server-only Cloudflare secret.
+- TURNSTILE_EXPECTED_HOSTNAME: hostname returned by Cloudflare that ESR accepts.
+
+The expected hostname must match the hostname configured for the Turnstile widget and used to open ESR.
+## Run with Docker
+
+Build and run the server from the project folder:
+
+    docker build -t esr .
+    docker run --rm --name esr --env-file .env -p 3000:3000 esr
+
+The image installs production dependencies only. The Docker build excludes .env, so Turnstile secrets are provided at runtime and are not baked into the image. The container exposes /api/health as its health check.
+
+For a public install, deploy this server to a host with HTTPS, set the Turnstile keys in the host's secret settings, and set TURNSTILE_EXPECTED_HOSTNAME to the exact hostname. Then update the destination in public/esr.user.js to that deployed hostname.
