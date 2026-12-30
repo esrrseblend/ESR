@@ -44,3 +44,9 @@ Build and run the server from the project folder:
 The image installs production dependencies only. The Docker build excludes .env, so Turnstile secrets are provided at runtime and are not baked into the image. The container exposes /api/health as its health check.
 
 For a public install, deploy this server to a host with HTTPS, set the Turnstile keys in the host's secret settings, and set TURNSTILE_EXPECTED_HOSTNAME to the exact hostname. Then update the destination in public/esr.user.js to that deployed hostname.
+
+## Provider support
+
+ESR currently supports standard HTTP redirects and simple, static HTML/JavaScript redirects. It does not execute provider pages or claim support for a provider unless an adapter is active. See [provider research and integration requirements](docs/provider-support-research.md) for documented API boundaries and next steps.
+
+The mobile page uses Cloudflare Turnstile. It validates every token server-side with Cloudflare Siteverify, checks the exact hostname and action, and shows diagnostic error codes without exposing secrets. The site owner's Turnstile widget must allow esr-jwr8.onrender.com.
