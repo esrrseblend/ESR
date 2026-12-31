@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         ESR — Check the link
+// @name         ESR Bypass
 // @namespace    https://esr-jwr8.onrender.com/
 // @version      2.0.0
-// @description  Check a page's public redirect destination with ESR.
+// @description  Bypass a public redirect chain with ESR.
 // @homepageURL  https://esr-jwr8.onrender.com/
 // @supportURL   https://esr-jwr8.onrender.com/#developers
 // @downloadURL  https://esr-jwr8.onrender.com/esr.user.js
@@ -36,8 +36,8 @@
 
     const button = document.createElement("button");
     button.type = "button";
-    button.setAttribute("aria-label", "Check this link with ESR");
-    button.innerHTML = '<span class="mark" aria-hidden="true">↗</span><span>Check with ESR</span>';
+    button.setAttribute("aria-label", "Bypass this link with ESR");
+    button.innerHTML = '<span class="mark" aria-hidden="true">↗</span><span>Bypass with ESR</span>';
     button.addEventListener("click", () => {
         const destination = new URL("https://esr-jwr8.onrender.com/");
         destination.searchParams.set("url", window.location.href);
