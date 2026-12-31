@@ -34,7 +34,20 @@ after(async () => {
     }
 });
 
-test("public resolve API validates local network links", async () => {
+test("public bypass API validates local network links", async () => {
+    const response = await fetch(`${baseUrl}/api/v1/bypass`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: "http://127.0.0.1:3000/" })
+    });
+    const body = await response.json();
+
+    assert.equal(response.status, 400);
+    assert.equal(body.success, false);
+    assert.match(body.error, /Private or reserved/);
+});
+
+test("public resolve path remains a compatibility alias", async () => {
     const response = await fetch(`${baseUrl}/api/v1/resolve`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
