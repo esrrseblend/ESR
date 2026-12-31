@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101110">
-    <meta name="description" content="Check where a public link leads before opening it with ESR.">
-    <title>ESR — Public link resolver</title>
+    <meta name="description" content="Bypass supported public link redirects with ESR and see where the link lands.">
+    <title>ESR — Link Bypass</title>
     <link rel="stylesheet" href="/assets/css/style.css">
     <script src="/assets/js/app.js" defer></script>
 </head>
@@ -15,7 +15,8 @@
             <span class="wordmark-mark" aria-hidden="true">↗</span><span>ESR</span>
         </a>
         <nav class="site-nav" id="siteNav" aria-label="Main navigation">
-            <a href="#resolver">Resolver</a>
+            <a href="#bypass">Bypass</a>
+            <a href="#plans">Plans</a>
             <a href="#how-it-works">How it works</a>
             <a href="/docs/api">API</a>
         </nav>
@@ -26,15 +27,24 @@
 
     <main>
         <section class="hero" aria-labelledby="page-title">
-            <p class="eyebrow"><span class="eyebrow-dot"></span> PUBLIC LINK RESOLVER</p>
-            <h1 id="page-title">Check a link.<br><span>Know where it lands.</span></h1>
-            <p class="hero-copy">Follow the public redirect chain and see the destination before you open it.</p>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> ESR / LINK BYPASS</p>
+            <h1 id="page-title">Bypass the link.<br><span>See where it lands.</span></h1>
+            <p class="hero-copy">Paste a public link. ESR follows supported redirects and shows the destination before you open it.</p>
             <div class="feature-strip" aria-label="ESR features">
-                <span>Free to use</span><i></i><span>No account</span><i></i><span>HTTP / HTTPS</span>
+                <span>Single-link bypass</span><i></i><span>No account</span><i></i><span>HTTP / HTTPS</span>
             </div>
         </section>
 
-        <section class="workspace" id="resolver" aria-label="ESR link resolver">
+        <section class="sponsor-slot" id="sponsorSlot" aria-label="Sponsored" hidden>
+            <p class="sponsor-label">SPONSORED</p>
+            <a id="sponsorLink" class="sponsor-link" target="_blank" rel="sponsored noopener noreferrer">
+                <span class="sponsor-mark" aria-hidden="true">↗</span>
+                <span class="sponsor-copy"><strong id="sponsorName"></strong><span id="sponsorMessage"></span></span>
+                <span class="sponsor-visit">Visit ↗</span>
+            </a>
+        </section>
+
+        <section class="workspace" id="bypass" aria-label="ESR link bypass">
             <div class="mode-tabs" role="tablist" aria-label="Choose an ESR tool">
                 <button class="mode-tab is-active" id="modeSingle" type="button" role="tab" aria-selected="true" aria-controls="singlePanel" data-mode="single">
                     <span aria-hidden="true">↗</span> Single
@@ -50,7 +60,7 @@
             <div class="mode-panel" id="singlePanel" role="tabpanel" aria-labelledby="modeSingle">
                 <form id="bypassForm" novalidate>
                     <div class="field-heading">
-                        <label for="urlInput">Enter a link to check</label>
+                        <label for="urlInput">Enter a link to bypass</label>
                         <div class="field-tools">
                             <button class="clear-button" id="clearButton" type="button">Clear</button>
                             <button class="paste-button" id="pasteButton" type="button" aria-label="Paste URL">Paste <span aria-hidden="true">▣</span></button>
@@ -58,7 +68,7 @@
                     </div>
                     <input id="urlInput" type="url" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="Paste your URL here" required>
                     <button class="submit-button" id="bypassButton" type="submit">
-                        <span id="buttonText">Find destination</span><span aria-hidden="true">→</span>
+                        <span id="buttonText">Bypass now</span><span aria-hidden="true">→</span>
                     </button>
                     <div id="turnstileWidget" class="turnstile-widget" hidden></div>
                 </form>
@@ -81,7 +91,7 @@
                 <div class="mode-content">
                     <p class="panel-kicker">CHECK LINKS FROM OTHER PAGES</p>
                     <h2>ESR wherever you browse.</h2>
-                    <p>Install the free userscript. It adds a small button to pages, then opens ESR with that address ready to check.</p>
+                    <p>Install the free userscript. It adds a small button to pages, then opens ESR with that address ready to bypass.</p>
                     <a class="panel-action" href="/esr.user.js">Install free userscript <span aria-hidden="true">↗</span></a>
                     <p class="panel-footnote">Works with Tampermonkey and Violentmonkey.</p>
                 </div>
@@ -90,9 +100,9 @@
             <div class="mode-panel" id="apiPanel" role="tabpanel" aria-labelledby="modeApi" hidden>
                 <div class="mode-content">
                     <p class="panel-kicker">FOR DEVELOPERS</p>
-                    <h2>Resolve links in your app.</h2>
+                    <h2>Bypass public links in your app.</h2>
                     <p>Send one JSON request and get back the final public destination. No key required for the free endpoint.</p>
-                    <pre class="inline-code"><code>POST /api/v1/resolve</code></pre>
+                    <pre class="inline-code"><code>POST /api/v1/bypass</code></pre>
                     <a class="panel-action" href="/docs/api">Read API guide <span aria-hidden="true">↗</span></a>
                     <p class="panel-footnote">10 requests per minute per IP.</p>
                 </div>
@@ -105,17 +115,48 @@
                 <h2 id="how-title">Three quick steps.</h2>
             </div>
             <ol class="steps">
-                <li><span class="step-number">01</span><div><h3>Paste the link</h3><p>Use a public HTTP or HTTPS address.</p></div></li>
+                <li><span class="step-number">01</span><div><h3>Paste a link to bypass</h3><p>Use a public HTTP or HTTPS address.</p></div></li>
                 <li><span class="step-number">02</span><div><h3>Complete the check</h3><p>Turnstile helps protect ESR from automated abuse.</p></div></li>
                 <li><span class="step-number">03</span><div><h3>Review the destination</h3><p>Copy it, open it, or leave it alone.</p></div></li>
             </ol>
         </section>
-        <p class="scope-note">ESR follows public redirects and simple page redirects. It doesn’t sign in or complete interactive site challenges.</p>
+        <section class="plans-section" id="plans" aria-labelledby="plans-title">
+            <div class="section-heading plans-heading">
+                <p class="panel-kicker">PLANS</p>
+                <h2 id="plans-title">Start simple. Upgrade when it’s ready.</h2>
+                <p>ESR is free today. Paid features are being planned and aren’t available for purchase yet.</p>
+            </div>
+            <div class="plan-grid">
+                <article class="plan-card">
+                    <p class="plan-status">AVAILABLE NOW</p>
+                    <h3>Free</h3>
+                    <p class="plan-price">$0 <span>/ always</span></p>
+                    <ul>
+                        <li>Single public link bypass</li>
+                        <li>Browser userscript</li>
+                        <li>Public API with a small request limit</li>
+                    </ul>
+                </article>
+                <article class="plan-card plan-card-next">
+                    <p class="plan-status">IN DEVELOPMENT</p>
+                    <h3>ESR Plus</h3>
+                    <p class="plan-price">Coming soon</p>
+                    <ul>
+                        <li>Batch link checks</li>
+                        <li>Higher API limits and API keys</li>
+                        <li>Ad-free use</li>
+                    </ul>
+                    <span class="plan-note">Billing and pricing aren’t enabled yet.</span>
+                </article>
+            </div>
+        </section>
+
+        <p class="scope-note">ESR currently handles public HTTP redirects and simple page redirects. It doesn’t sign in or complete interactive site challenges.</p>
     </main>
 
     <footer class="site-footer">
         <a class="wordmark footer-wordmark" href="/" aria-label="ESR home"><span class="wordmark-mark" aria-hidden="true">↗</span><span>ESR</span></a>
-        <p>Check the route. Make the call.</p>
+        <p>Bypass the wait. Choose where to go.</p>
         <span>© <span id="year"></span> ESR</span>
     </footer>
 </body>
