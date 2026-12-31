@@ -5,7 +5,7 @@ const { validateUrl } = require("../utils/urlValidator");
 const { processRedirect } = require("../services/redirectService");
 const { developerApiLimiter } = require("../middleware/rateLimiter");
 
-router.post("/resolve", developerApiLimiter, async (req, res) => {
+router.post(["/bypass", "/resolve"], developerApiLimiter, async (req, res) => {
     const validation = validateUrl(req.body?.url);
 
     if (!validation.valid) {
