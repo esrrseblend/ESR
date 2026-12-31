@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const express = require("express");
 const helmet = require("helmet");
+const cors = require("cors");
 const path = require("path");
 const { validateEnvironment } = require("./config/environment");
 const config = validateEnvironment(process.env);
@@ -9,7 +10,7 @@ const config = validateEnvironment(process.env);
 const { apiLimiter } = require("./middleware/rateLimiter");
 const systemRoutes = require("./routes/system");
 const bypassRoutes = require("./routes/bypass");
-const providerRoutes = require("./routes/providers");
+const developerApiRoutes = require("./routes/developerApi");
 
 const app = express();
 
@@ -26,6 +27,12 @@ app.use(helmet({
 app.use(express.json({ limit: "10kb" }));
 
 app.use("/api", apiLimiter);
+app.use("/api/v1", cors({
+    origin: "*",
+    methods: ["POST", "OPTIONS"],
+    allowedHeaders: ["Content-Type"],
+    maxAge: 600
+}));
 app.get("/api/config", (req, res) => {
     res.json({
         turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || ""
@@ -33,8 +40,8 @@ app.get("/api/config", (req, res) => {
 });
 
 app.use("/api", systemRoutes);
-app.use("/api", providerRoutes);
 app.use("/api", bypassRoutes);
+app.use("/api/v1", developerApiRoutes);
 
 app.use(express.static(path.join(__dirname, "../public")));
 
@@ -94,3 +101,4 @@ server.listen(PORT, () => {
     console.log("Status: Online");
     console.log("--------------------------------");
 });
+

@@ -1,8 +1,8 @@
 {
   "name": "esr",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "ESR Link Processing Platform",
+  "description": "ESR public link destination checker",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
@@ -22,3 +22,4 @@
     "nodemon": "^3.1.15"
   }
 }
+

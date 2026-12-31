@@ -22,6 +22,18 @@ const bypassLimiter = rateLimit({
     }
 });
 
-module.exports = { apiLimiter, bypassLimiter };
+const developerApiLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    limit: 10,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: {
+        success: false,
+        error: "The public API limit is 10 requests per minute. Please retry shortly."
+    }
+});
+
+module.exports = { apiLimiter, bypassLimiter, developerApiLimiter };
+
 
 

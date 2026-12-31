@@ -1,12 +1,15 @@
 // ==UserScript==
-// @name         ESR Bypass Userscript
-// @namespace    https://esr.local/
-// @version      1.1.0
-// @description  Send the current link to ESR for redirect processing.
+// @name         ESR — Check the link
+// @namespace    https://esr-jwr8.onrender.com/
+// @version      2.0.0
+// @description  Check a page's public redirect destination with ESR.
+// @homepageURL  https://esr-jwr8.onrender.com/
+// @supportURL   https://esr-jwr8.onrender.com/#developers
+// @downloadURL  https://esr-jwr8.onrender.com/esr.user.js
+// @updateURL    https://esr-jwr8.onrender.com/esr.user.js
 // @match        http://*/*
 // @match        https://*/*
 // @exclude      https://esr-jwr8.onrender.com/*
-// @exclude      http://10.0.0.137:3000/*
 // @exclude      http://localhost:3000/*
 // @exclude      http://127.0.0.1:3000/*
 // @grant        none
@@ -16,38 +19,32 @@
 (() => {
     "use strict";
 
-    if (document.getElementById("esr-floating-button")) return;
+    if (document.getElementById("esr-check-link")) return;
 
-    const host = document.createElement("div");
-    host.id = "esr-floating-button";
-    host.style.cssText = [
-        "position:fixed",
-        "right:22px",
-        "bottom:22px",
-        "z-index:2147483647"
-    ].join(";");
+    const root = document.createElement("div");
+    root.id = "esr-check-link";
+    root.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:2147483647";
 
-    const shadow = host.attachShadow({ mode: "closed" });
+    const shadow = root.attachShadow({ mode: "closed" });
     const style = document.createElement("style");
-    style.textContent =
-        "button { display:flex; align-items:center; gap:10px; padding:12px 17px; " +
-        "border:1px solid #393947; border-radius:12px; background:#111119; color:#fff; " +
-        "font:600 14px Arial,sans-serif; cursor:pointer; box-shadow:0 8px 30px #0006; }" +
-        "button:hover { background:#20202d; border-color:#7770ff; }" +
-        ".logo { display:grid; place-items:center; width:25px; height:25px; border-radius:7px; " +
-        "background:#7568ff; font-weight:800; font-size:13px; }";
+    style.textContent = [
+        "button{display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #262822;border-radius:3px;background:#20221f;color:#f8f5ee;font:600 13px Arial,sans-serif;cursor:pointer;box-shadow:0 4px 18px #17181235}",
+        "button:hover{background:#e35b35;border-color:#e35b35}",
+        ".mark{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e35b35;color:#fff;font-size:15px}",
+        "button:hover .mark{background:#20221f}"
+    ].join("");
 
     const button = document.createElement("button");
     button.type = "button";
-    button.setAttribute("aria-label", "Process this link with ESR");
-    button.innerHTML = '<span class="logo">E</span><span>Bypass with ESR</span>';
-
+    button.setAttribute("aria-label", "Check this link with ESR");
+    button.innerHTML = '<span class="mark" aria-hidden="true">↗</span><span>Check with ESR</span>';
     button.addEventListener("click", () => {
         const destination = new URL("https://esr-jwr8.onrender.com/");
         destination.searchParams.set("url", window.location.href);
-        window.open(destination.toString(), "_blank", "noopener,noreferrer");
+        window.open(destination.href, "_blank", "noopener,noreferrer");
     });
 
     shadow.append(style, button);
-    document.documentElement.appendChild(host);
+    document.documentElement.appendChild(root);
 })();
+

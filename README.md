@@ -1,52 +1,64 @@
 # ESR
 
-ESR follows public HTTP and HTTPS redirects and shows the final destination.
+ESR checks public HTTP and HTTPS links, follows their public redirect chain, and shows the final address before you choose to open it.
 
-## Run ESR
+## What ships in the free release
 
-1. Install Node.js 18 or newer.
-2. Install dependencies with npm install.
-3. Copy .env.example to .env.
-4. Set the Cloudflare Turnstile site key, secret key, and the exact public hostname in .env.
-5. Start the server with npm start.
+- A responsive web resolver with Cloudflare Turnstile verification.
+- A browser userscript that sends the current page URL to ESR.
+- A public JSON API at `POST /api/v1/resolve`, limited to 10 requests per minute per IP.
+- URL validation, private-network blocking, bounded redirects, and request time limits.
 
-The server requires all three Turnstile settings when NODE_ENV=production. Keep .env private; it is ignored by Git. Never put the Turnstile secret in frontend code.
+The first release has no paid tier, account system, or API keys. Premium features can be designed after the free release is stable.
 
-## Use ESR
+## Run locally
 
-Open the ESR site and paste a link, or install the userscript from Install userscript. On a supported page, choose Bypass with ESR. The userscript opens ESR with the page address in the url parameter. ESR fills the form, starts Turnstile verification, and processes the link after verification succeeds. Review the destination and choose Open destination if you want to visit it.
+Requirements: Node.js 22 or newer.
 
-The userscript currently targets https://esr-jwr8.onrender.com/. Change that URL in public/esr.user.js if the deployed ESR site uses another hostname.
+1. Install dependencies with `npm ci`.
+2. Copy `.env.example` to `.env`.
+3. Add a Turnstile site key and secret key for the local hostname. Keep the secret only in `.env` or your host's secret settings.
+4. Run `npm start` and open `http://localhost:3000`.
 
-## Request flow
+`npm test` runs the test suite.
 
-The browser sends POST /api/bypass with the URL and a short-lived Turnstile response token. The server verifies the token with Cloudflare, checks the URL, resolves each host to public IP addresses, and follows a bounded number of redirects. It returns the destination, final HTTP status, and redirect count.
+## Environment settings
 
-Turnstile is bot protection, not a user account system. ESR does not collect or store user passwords or login tokens.
+| Name | Purpose |
+| --- | --- |
+| `NODE_ENV` | `development`, `test`, or `production` |
+| `PORT` | Web server port; defaults to `3000` |
+| `APP_NAME` | Display and health-check name |
+| `APP_VERSION` | Release label returned by the health endpoint |
+| `TURNSTILE_SITE_KEY` | Public site key used by the browser |
+| `TURNSTILE_SECRET_KEY` | Server-only secret used for Siteverify |
+| `TURNSTILE_EXPECTED_HOSTNAME` | Exact hostname ESR accepts from Cloudflare |
 
-## Configuration
+Production requires all three Turnstile settings. Set the expected hostname to the exact deployed hostname and add that same hostname to the widget's allowed hostnames. Never put the secret in frontend files or userscripts.
 
-- NODE_ENV: development, test, or production.
-- PORT: HTTP port; defaults to 3000.
-- APP_NAME, APP_VERSION: display metadata.
-- TURNSTILE_SITE_KEY: public key used by the browser widget.
-- TURNSTILE_SECRET_KEY: server-only Cloudflare secret.
-- TURNSTILE_EXPECTED_HOSTNAME: hostname returned by Cloudflare that ESR accepts.
+## API
 
-The expected hostname must match the hostname configured for the Turnstile widget and used to open ESR.
-## Run with Docker
+See [`public/docs/api/index.html`](public/docs/api/index.html) in the repository or open `/docs/api` on the deployed site. The OpenAPI definition is [`docs/openapi.yaml`](docs/openapi.yaml).
 
-Build and run the server from the project folder:
+Example:
 
-    docker build -t esr .
-    docker run --rm --name esr --env-file .env -p 3000:3000 esr
+```sh
+curl -X POST https://esr-jwr8.onrender.com/api/v1/resolve \
+  -H 'Content-Type: application/json' \
+  -d '{"url":"https://short.example/abc"}'
+```
 
-The image installs production dependencies only. The Docker build excludes .env, so Turnstile secrets are provided at runtime and are not baked into the image. The container exposes /api/health as its health check.
+The developer API is public and rate-limited. It applies the same URL and network safety checks as the website. It does not require a browser Turnstile token.
 
-For a public install, deploy this server to a host with HTTPS, set the Turnstile keys in the host's secret settings, and set TURNSTILE_EXPECTED_HOSTNAME to the exact hostname. Then update the destination in public/esr.user.js to that deployed hostname.
+## Userscript
 
-## Provider support
+Open `/esr.user.js` on the deployed site from a userscript manager such as Tampermonkey or Violentmonkey. Confirm the install prompt. On other pages, choose **Check with ESR** to open the resolver with that page's address filled in.
 
-ESR currently supports standard HTTP redirects and simple, static HTML/JavaScript redirects. It does not execute provider pages or claim support for a provider unless an adapter is active. See [provider research and integration requirements](docs/provider-support-research.md) for documented API boundaries and next steps.
+## Deployment
 
-The mobile page uses Cloudflare Turnstile. It validates every token server-side with Cloudflare Siteverify, checks the exact hostname and action, and shows diagnostic error codes without exposing secrets. The site owner's Turnstile widget must allow esr-jwr8.onrender.com.
+The included `Dockerfile` builds a production image. Configure the three Turnstile settings in the hosting provider's secret environment settings, set `NODE_ENV=production`, and set the expected hostname for the deployed service. The container health check uses `/api/health`.
+
+## Resolution limits
+
+ESR follows HTTP redirects and simple HTML meta or JavaScript location redirects. It does not sign in to sites, complete interactive challenges, or access private network addresses. If a link needs an interactive provider step, ESR reports that it could not resolve it.
+

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2efe8">
+    <meta name="description" content="Use the ESR public link resolution API.">
+    <title>ESR API — Developer notes</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/docs.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="/" aria-label="ESR home"><span class="wordmark-mark" aria-hidden="true">↗</span><span>ESR</span></a>
+        <nav class="site-nav" aria-label="Main navigation"><a href="/#resolver">Resolver</a><a href="/#install">Userscript</a><a href="/#developers" aria-current="page">Developers</a></nav>
+        <a class="header-link" href="/">Back to ESR <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="docs-main">
+        <p class="eyebrow">ESR / API NOTES</p>
+        <h1>Resolve a public link.</h1>
+        <p class="docs-lede">One request in, a final public address out. The free API uses the same redirect and network checks as the ESR website.</p>
+
+        <section class="docs-section">
+            <p class="section-kicker"><span>01</span><span>REQUEST</span></p>
+            <h2>POST <code>/api/v1/resolve</code></h2>
+            <p>Send JSON with a complete HTTP or HTTPS URL. No API key is required for the free public endpoint.</p>
+            <pre><code>curl -X POST https://esr-jwr8.onrender.com/api/v1/resolve \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://short.example/abc"}'</code></pre>
+        </section>
+
+        <section class="docs-section">
+            <p class="section-kicker"><span>02</span><span>RESPONSE</span></p>
+            <h2>Read the destination.</h2>
+            <pre><code>{
+  "success": true,
+  "destination": "https://example.com/page",
+  "statusCode": 200,
+  "redirects": 2
+}</code></pre>
+            <p>Invalid input returns <code>400</code>. A link ESR cannot process returns <code>422</code>. A successful response is <code>200</code>.</p>
+        </section>
+
+        <section class="docs-section">
+            <p class="section-kicker"><span>03</span><span>LIMITS &amp; SAFETY</span></p>
+            <h2>Small public quota.</h2>
+            <ul>
+                <li>10 requests per minute per IP address on this endpoint.</li>
+                <li>Only HTTP and HTTPS links are accepted.</li>
+                <li>Private and reserved network addresses are blocked.</li>
+                <li>Redirect chains have a fixed hop count and time limit.</li>
+                <li>This free endpoint has no API keys, billing, or uptime guarantee.</li>
+            </ul>
+            <p>For browser requests from another site, the endpoint allows cross-origin POST requests. Use the returned destination as untrusted input and present it safely.</p>
+        </section>
+
+        <a class="outline-link docs-back" href="/">Back to the resolver <span aria-hidden="true">↗</span></a>
+    </main>
+
+    <footer class="site-footer">
+        <a class="wordmark footer-wordmark" href="/" aria-label="ESR home"><span class="wordmark-mark" aria-hidden="true">↗</span><span>ESR</span></a>
+        <p>Check the route. Make the call.</p>
+        <span>© ESR</span>
+    </footer>
+</body>
+</html>
+
