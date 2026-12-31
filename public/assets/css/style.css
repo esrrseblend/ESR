@@ -48,6 +48,16 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .feature-strip { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 15px; color: #81837c; font-family: var(--mono); font-size: 8px; letter-spacing: .04em; text-transform: uppercase; }
 .feature-strip i { width: 3px; height: 3px; border-radius: 50%; background: #53554e; }
 
+.sponsor-slot { margin: 0 0 12px; padding: 10px 12px; border: 1px solid #343128; border-radius: 11px; background: linear-gradient(105deg, #211d17, #171816 65%); }
+.sponsor-slot[hidden] { display: none; }
+.sponsor-label { margin: 0 0 7px; color: #b9a177; font-family: var(--mono); font-size: 8px; letter-spacing: .11em; }
+.sponsor-link { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.sponsor-mark { width: 28px; height: 28px; display: grid; flex: none; place-items: center; border: 1px solid #514632; border-radius: 8px; color: #e5c78f; }
+.sponsor-copy { display: grid; gap: 3px; min-width: 0; }
+.sponsor-copy strong { color: #e7e3d9; font-size: 10px; }
+.sponsor-copy > span { color: #aaa79d; font-size: 9px; line-height: 1.4; }
+.sponsor-visit { margin-left: auto; color: #d8c08f; font-size: 9px; white-space: nowrap; }
+
 .workspace { overflow: hidden; border: 1px solid #2b2d29; border-radius: 15px; background: var(--panel); box-shadow: 0 16px 42px #00000025; }
 .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 10px; padding: 4px; border: 1px solid #252723; border-radius: 11px; background: #111210; }
 .mode-tab { min-height: 34px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 8px; background: transparent; color: #969891; font-size: 11px; font-weight: 600; cursor: pointer; }
@@ -112,6 +122,18 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .step-number { padding-top: 1px; color: var(--accent); font-size: 8px; }
 .steps h3 { margin: 0; color: #e2e3dd; font-size: 10px; }
 .steps p { margin: 3px 0 0; color: #81837c; font-size: 9px; line-height: 1.45; }
+.plans-section { margin-top: 15px; padding: 18px; border: 1px solid #282a26; border-radius: 13px; background: #141513; }
+.plans-heading > p:last-child { max-width: 450px; margin: 8px 0 0; color: #85877f; font-size: 10px; line-height: 1.5; }
+.plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.plan-card { min-width: 0; padding: 13px; border: 1px solid #30322d; border-radius: 10px; background: #111210; }
+.plan-card-next { border-color: #3d3529; background: linear-gradient(145deg, #1c1a16, #111210 72%); }
+.plan-status { margin: 0 0 8px; color: #a4a69f; font-family: var(--mono); font-size: 7px; letter-spacing: .1em; }
+.plan-card-next .plan-status { color: #d3ad70; }
+.plan-card h3 { margin: 0; font-size: 14px; }
+.plan-price { margin: 7px 0 10px; color: #e7e8e2; font-size: 13px; font-weight: 700; }
+.plan-price span { color: #81837c; font-size: 9px; font-weight: 400; }
+.plan-card ul { display: grid; gap: 6px; margin: 0; padding-left: 15px; color: #999b94; font-size: 9px; line-height: 1.4; }
+.plan-note { display: block; margin-top: 10px; color: #777971; font-size: 8px; }
 .scope-note { margin: 12px 2px 0; color: #6f716b; font-size: 9px; line-height: 1.55; text-align: center; }
 
 .site-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 32px; padding: 14px 0 22px; border-top: 1px solid #222421; }
@@ -136,6 +158,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     .mode-panel { padding: 9px 13px 13px; }
     .mode-tab { gap: 5px; font-size: 10px; }
     .how-section { grid-template-columns: 1fr; gap: 12px; padding: 15px; }
+    .plans-section { padding: 15px; }
+    .plan-grid { grid-template-columns: 1fr; }
     .section-heading h2 { font-size: 17px; }
     .site-footer { gap: 10px; }
     .site-footer p { display: none; }
