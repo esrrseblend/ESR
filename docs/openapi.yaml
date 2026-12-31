@@ -1,15 +1,15 @@
 openapi: 3.1.0
 info:
-  title: ESR Public Link Resolution API
+  title: ESR Public Link Bypass API
   version: 1.0.0
-  description: Resolve public HTTP and HTTPS redirect chains with ESR.
+  description: Bypass supported public HTTP and HTTPS redirect chains with ESR. Interactive provider gates are not supported.
 servers:
   - url: https://esr-jwr8.onrender.com
 paths:
-  /api/v1/resolve:
+  /api/v1/bypass:
     post:
-      operationId: resolvePublicLink
-      summary: Resolve a public link
+      operationId: bypassPublicLink
+      summary: Bypass a supported public link
       description: Public endpoint. Limited to 10 requests per minute per IP address. Does not require an API key or Turnstile token.
       requestBody:
         required: true
@@ -26,6 +26,48 @@ paths:
                   description: Complete HTTP or HTTPS URL to inspect.
             example:
               url: https://short.example/abc
+      responses:
+        "200":
+          description: Destination resolved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResolveSuccess"
+        "400":
+          description: Invalid or unsupported URL.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: ESR could not process the link.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/v1/resolve:
+    post:
+      operationId: resolvePublicLinkCompatibilityAlias
+      summary: Compatibility alias for bypass
+      description: Same behavior as POST /api/v1/bypass. Kept for existing clients.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [url]
+              properties:
+                url:
+                  type: string
+                  format: uri
       responses:
         "200":
           description: Destination resolved.

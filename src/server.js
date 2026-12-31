@@ -35,7 +35,12 @@ app.use("/api/v1", cors({
 }));
 app.get("/api/config", (req, res) => {
     res.json({
-        turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || ""
+        turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || "",
+        sponsor: {
+            name: process.env.SPONSOR_NAME || "",
+            message: process.env.SPONSOR_MESSAGE || "",
+            url: process.env.SPONSOR_URL || ""
+        }
     });
 });
 
