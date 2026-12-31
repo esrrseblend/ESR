@@ -232,7 +232,7 @@ async function processLink(token) {
         processing = false;
         verificationPending = false;
         submitButton.disabled = false;
-        buttonText.textContent = "Find destination";
+        buttonText.textContent = "Bypass now";
         turnstileContainer.hidden = true;
         if (window.turnstile && turnstileWidgetId !== null) {
             window.turnstile.reset(turnstileWidgetId);
@@ -274,7 +274,7 @@ function openIncomingLink() {
     try {
         input.value = parsePublicUrl(incomingUrl).href;
         window.history.replaceState(null, "", window.location.pathname + window.location.hash);
-        document.getElementById("resolver").scrollIntoView({ behavior: "smooth", block: "center" });
+        document.getElementById("bypass").scrollIntoView({ behavior: "smooth", block: "center" });
         window.setTimeout(() => form.requestSubmit(), 0);
     } catch {
         setStatus("The link sent to ESR is invalid or unsupported.", true);
@@ -320,4 +320,33 @@ document.addEventListener("keydown", event => {
 });
 
 openIncomingLink();
+
+async function loadSponsor() {
+    try {
+        const response = await fetch("/api/config", { cache: "no-store" });
+        if (!response.ok) return;
+
+        const config = await response.json();
+        const name = typeof config.sponsor?.name === "string" ? config.sponsor.name.trim() : "";
+        const message = typeof config.sponsor?.message === "string" ? config.sponsor.message.trim() : "";
+        let url;
+
+        try {
+            url = new URL(config.sponsor?.url);
+        } catch {
+            return;
+        }
+
+        if (!name || !message || !["http:", "https:"].includes(url.protocol)) return;
+
+        document.getElementById("sponsorName").textContent = name;
+        document.getElementById("sponsorMessage").textContent = message;
+        document.getElementById("sponsorLink").href = url.href;
+        document.getElementById("sponsorSlot").hidden = false;
+    } catch {
+        // Sponsorship is optional; an unavailable config should not affect bypass.
+    }
+}
+
+loadSponsor();
 
