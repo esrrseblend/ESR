@@ -12,7 +12,7 @@
 <body>
     <header class="site-header">
         <a class="wordmark" href="/" aria-label="ESR home">
-            <span class="wordmark-mark" aria-hidden="true"><span class="arrow-icon"></span></span><span>ESR</span>
+            <span>ESR</span>
         </a>
         <nav class="site-nav" id="siteNav" aria-label="Main navigation">
             <a href="#bypass">Bypass</a>
@@ -38,7 +38,6 @@
         <section class="sponsor-slot" id="sponsorSlot" aria-label="Sponsored" hidden>
             <p class="sponsor-label">SPONSORED</p>
             <a id="sponsorLink" class="sponsor-link" target="_blank" rel="sponsored noopener noreferrer">
-                <span class="sponsor-mark" aria-hidden="true"><span class="arrow-icon"></span></span>
                 <span class="sponsor-copy"><strong id="sponsorName"></strong><span id="sponsorMessage"></span></span>
                 <span class="sponsor-visit">Visit</span>
             </a>
@@ -47,13 +46,13 @@
         <section class="workspace" id="bypass" aria-label="ESR link bypass">
             <div class="mode-tabs" role="tablist" aria-label="Choose an ESR tool">
                 <button class="mode-tab is-active" id="modeSingle" type="button" role="tab" aria-selected="true" aria-controls="singlePanel" data-mode="single">
-                    <span class="tool-icon" aria-hidden="true"><span class="arrow-icon"></span></span> Single
+                    Single
                 </button>
                 <button class="mode-tab" id="modeUserscript" type="button" role="tab" aria-selected="false" aria-controls="userscriptPanel" data-mode="userscript">
-                    <span class="tool-icon tool-icon-script" aria-hidden="true"><i></i><i></i><i></i></span> Userscript
+                    Userscript
                 </button>
                 <button class="mode-tab" id="modeApi" type="button" role="tab" aria-selected="false" aria-controls="apiPanel" data-mode="api">
-                    <span class="tool-icon tool-icon-api" aria-hidden="true">&lt;/&gt;</span> API
+                    API
                 </button>
             </div>
 
@@ -63,12 +62,12 @@
                         <label for="urlInput">Enter a link to bypass</label>
                         <div class="field-tools">
                             <button class="clear-button" id="clearButton" type="button">Clear</button>
-                            <button class="paste-button" id="pasteButton" type="button" aria-label="Paste URL">Paste <span aria-hidden="true">▣</span></button>
+                            <button class="paste-button" id="pasteButton" type="button" aria-label="Paste URL">Paste</button>
                         </div>
                     </div>
                     <input id="urlInput" type="url" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="Paste your URL here" required>
                     <button class="submit-button" id="bypassButton" type="submit">
-                        <span id="buttonText">Bypass now</span><span class="button-arrow" aria-hidden="true"></span>
+                        <span id="buttonText">Bypass now</span>
                     </button>
                     <div id="turnstileWidget" class="turnstile-widget" hidden></div>
                 </form>
@@ -81,7 +80,7 @@
                         <p><span>HTTP</span><strong id="httpStatus">—</strong></p>
                         <p><span>HOPS</span><strong id="redirectCount">—</strong></p>
                         <button class="copy-button" id="copyButton" type="button">Copy address</button>
-                        <a class="open-button" id="openButton" target="_blank" rel="noopener noreferrer">Open <span class="inline-arrow" aria-hidden="true"></span></a>
+                        <a class="open-button" id="openButton" target="_blank" rel="noopener noreferrer">Open</a>
                     </div>
                 </section>
                 <p class="turnstile-note">Protected by <span>Cloudflare Turnstile</span></p>
@@ -92,7 +91,7 @@
                     <p class="panel-kicker">CHECK LINKS FROM OTHER PAGES</p>
                     <h2>ESR wherever you browse.</h2>
                     <p>Install the free userscript. It adds a small button to pages, then opens ESR with that address ready to bypass.</p>
-                    <a class="panel-action" href="/esr.user.js">Install free userscript <span class="inline-arrow" aria-hidden="true"></span></a>
+                    <a class="panel-action" href="/esr.user.js">Install free userscript</a>
                     <p class="panel-footnote">Works with Tampermonkey and Violentmonkey.</p>
                 </div>
             </div>
@@ -103,7 +102,7 @@
                     <h2>Bypass public links in your app.</h2>
                     <p>Send one JSON request and get back the final public destination. No key required for the free endpoint.</p>
                     <pre class="inline-code"><code>POST /api/v1/bypass</code></pre>
-                    <a class="panel-action" href="/docs/api">Read API guide <span class="inline-arrow" aria-hidden="true"></span></a>
+                    <a class="panel-action" href="/docs/api">Read API guide</a>
                     <p class="panel-footnote">10 requests per minute per IP.</p>
                 </div>
             </div>
@@ -157,7 +156,7 @@
     </main>
 
     <footer class="site-footer">
-        <a class="wordmark footer-wordmark" href="/" aria-label="ESR home"><span class="wordmark-mark" aria-hidden="true"><span class="arrow-icon"></span></span><span>ESR</span></a>
+        <a class="wordmark footer-wordmark" href="/" aria-label="ESR home"><span>ESR</span></a>
         <p>Bypass the wait. Choose where to go.</p>
         <span>© <span id="year"></span> ESR</span>
     </footer>
