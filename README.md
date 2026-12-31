@@ -1,15 +1,17 @@
 # ESR
 
-ESR checks public HTTP and HTTPS links, follows their public redirect chain, and shows the final address before you choose to open it.
+ESR bypasses supported public redirect chains and shows the final address before you choose to open it.
 
 ## What ships in the free release
 
-- A responsive web resolver with Cloudflare Turnstile verification.
+- A responsive link bypass tool with Cloudflare Turnstile verification.
 - A browser userscript that sends the current page URL to ESR.
-- A public JSON API at `POST /api/v1/resolve`, limited to 10 requests per minute per IP.
+- A public JSON API at `POST /api/v1/bypass`, limited to 10 requests per minute per IP. `/api/v1/resolve` remains available as an alias.
 - URL validation, private-network blocking, bounded redirects, and request time limits.
 
 The first release has no paid tier, account system, or API keys. Premium features can be designed after the free release is stable.
+
+The homepage includes a direct sponsor placement that stays hidden unless `SPONSOR_NAME`, `SPONSOR_MESSAGE`, and `SPONSOR_URL` are all configured. Arrange a real sponsorship before setting these public display values. ESR does not load an ad network or collect ad payments.
 
 ## Run locally
 
@@ -33,6 +35,9 @@ Requirements: Node.js 22 or newer.
 | `TURNSTILE_SITE_KEY` | Public site key used by the browser |
 | `TURNSTILE_SECRET_KEY` | Server-only secret used for Siteverify |
 | `TURNSTILE_EXPECTED_HOSTNAME` | Exact hostname ESR accepts from Cloudflare |
+| `SPONSOR_NAME` | Optional public sponsor display name |
+| `SPONSOR_MESSAGE` | Optional public sponsor description |
+| `SPONSOR_URL` | Optional sponsor destination URL (HTTP or HTTPS) |
 
 Production requires all three Turnstile settings. Set the expected hostname to the exact deployed hostname and add that same hostname to the widget's allowed hostnames. Never put the secret in frontend files or userscripts.
 
@@ -43,7 +48,7 @@ See [`public/docs/api/index.html`](public/docs/api/index.html) in the repository
 Example:
 
 ```sh
-curl -X POST https://esr-jwr8.onrender.com/api/v1/resolve \
+curl -X POST https://esr-jwr8.onrender.com/api/v1/bypass \
   -H 'Content-Type: application/json' \
   -d '{"url":"https://short.example/abc"}'
 ```
@@ -52,7 +57,7 @@ The developer API is public and rate-limited. It applies the same URL and networ
 
 ## Userscript
 
-Open `/esr.user.js` on the deployed site from a userscript manager such as Tampermonkey or Violentmonkey. Confirm the install prompt. On other pages, choose **Check with ESR** to open the resolver with that page's address filled in.
+Open `/esr.user.js` on the deployed site from a userscript manager such as Tampermonkey or Violentmonkey. Confirm the install prompt. On other pages, choose **Bypass with ESR** to open ESR with that page's address filled in.
 
 ## Deployment
 
@@ -60,5 +65,5 @@ The included `Dockerfile` builds a production image. Configure the three Turnsti
 
 ## Resolution limits
 
-ESR follows HTTP redirects and simple HTML meta or JavaScript location redirects. It does not sign in to sites, complete interactive challenges, or access private network addresses. If a link needs an interactive provider step, ESR reports that it could not resolve it.
+ESR bypasses public HTTP redirects and simple HTML meta or JavaScript location redirects. It does not sign in to sites, complete interactive provider challenges, or access private network addresses. Links that require an interactive provider step are not supported.
 
