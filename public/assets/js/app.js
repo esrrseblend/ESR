@@ -282,5 +282,42 @@ function openIncomingLink() {
     }
 }
 
+const modeTabs = [...document.querySelectorAll(".mode-tab")];
+
+for (const tab of modeTabs) {
+    tab.addEventListener("click", () => {
+        for (const candidate of modeTabs) {
+            const selected = candidate === tab;
+            candidate.classList.toggle("is-active", selected);
+            candidate.setAttribute("aria-selected", String(selected));
+            document.getElementById(candidate.getAttribute("aria-controls")).hidden = !selected;
+        }
+    });
+}
+
+const menuButton = document.getElementById("menuButton");
+const siteNav = document.getElementById("siteNav");
+
+menuButton.addEventListener("click", () => {
+    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+    menuButton.setAttribute("aria-expanded", String(!isOpen));
+    menuButton.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+    siteNav.classList.toggle("is-open", !isOpen);
+});
+
+siteNav.addEventListener("click", event => {
+    if (!event.target.closest("a")) return;
+    siteNav.classList.remove("is-open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open menu");
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    siteNav.classList.remove("is-open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open menu");
+});
+
 openIncomingLink();
 
