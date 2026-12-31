@@ -1,112 +1,102 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10100f">
-  <meta name="description" content="ESR checks where public links lead. Paste a link, verify, and review the destination.">
-  <title>ESR — Check the link before you click</title>
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <script src="/assets/js/app.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2efe8">
+    <meta name="description" content="Check where a public link leads before you open it.">
+    <title>ESR — Know where it goes</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script src="/assets/js/app.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="ESR home"><span class="brand-mark" aria-hidden="true">↗</span><span>ESR</span></a>
-    <div class="topbar-actions">
-      <span class="service-status"><i></i><span>Service online</span></span>
-      <a class="install-link" href="/esr.user.js">Install userscript <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
+    <header class="site-header">
+        <a class="wordmark" href="/" aria-label="ESR home">
+            <span class="wordmark-mark" aria-hidden="true">↗</span>
+            <span>ESR</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="#resolver">Resolver</a>
+            <a href="#install">Userscript</a>
+            <a href="#developers">Developers</a>
+        </nav>
+        <a class="header-link" href="#resolver">Try a link <span aria-hidden="true">↘</span></a>
+    </header>
 
-  <main>
-    <section class="hero" aria-labelledby="pageTitle">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="eyebrow-dot"></span> PUBLIC LINK CHECKER</span>
-        <h1 id="pageTitle">Before you click,<br class="desktop-break"> know where it lands.</h1>
-        <p>Short links hide the next stop. ESR follows public redirects and shows the last address it can reach.</p>
-        <div class="route-trace" aria-hidden="true">
-          <span>START</span>
-          <svg viewBox="0 0 184 28" focusable="false">
-            <path d="M4 14h54c14 0 14-10 28-10h32c14 0 14 10 28 10h34" />
-            <circle cx="5" cy="14" r="4" />
-            <path d="m170 8 8 6-8 6" />
-          </svg>
-          <span>LANDS HERE</span>
-        </div>
-      </div>
-
-      <section class="tool-card" id="tool" aria-label="Link checker">
-        <form id="bypassForm" novalidate>
-          <label class="field-label" for="urlInput">LINK TO CHECK</label>
-          <div class="input-shell">
-            <span class="input-icon" aria-hidden="true">↗</span>
-            <input id="urlInput" type="url" inputmode="url" placeholder="Paste a public link…" autocomplete="url" autocapitalize="none" spellcheck="false" required>
-            <button type="button" class="paste-button" id="pasteButton">Paste</button>
-          </div>
-          <div class="form-hint"><span>HTTP and HTTPS links</span><button type="button" class="clear-button" id="clearButton">Clear</button></div>
-
-          <div class="verification-block">
-            <p class="verification-label">Quick security check</p>
-            <div id="turnstileWidget" class="turnstile-widget" aria-live="polite"></div>
-            <p class="verification-help">Cloudflare verification protects this public service.</p>
-          </div>
-
-          <button class="submit-button" id="bypassButton" type="submit">
-            <span id="buttonText">Follow the link</span><span class="submit-arrow" aria-hidden="true">→</span>
-          </button>
-        </form>
-
-        <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
-
-        <section id="resultCard" class="result-card" aria-live="polite" hidden>
-          <div class="result-heading"><span class="result-indicator"></span><span id="resultHeading">DESTINATION FOUND</span></div>
-          <a id="destinationLink" class="destination" target="_blank" rel="noopener noreferrer"></a>
-          <div class="result-meta">
-            <span><small>HTTP STATUS</small><strong id="httpStatus">—</strong></span>
-            <span><small>REDIRECTS</small><strong id="redirectCount">—</strong></span>
-          </div>
-          <div class="result-actions">
-            <button id="copyButton" class="secondary-button" type="button">Copy destination</button>
-            <a id="openButton" class="open-button" target="_blank" rel="noopener noreferrer">Open destination <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="result-note">Check the destination before opening it.</p>
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> A link destination checker</p>
+            <h1 id="page-title">Before you click,<br><em>know where it goes.</em></h1>
+            <p class="intro-copy">Short link, long link, mystery link. ESR follows public redirects and shows you the landing address first.</p>
         </section>
 
-        <p class="privacy-note"><span aria-hidden="true">◈</span> No account required. Never enter passwords or private tokens into a link.</p>
-      </section>
-    </section>
+        <section class="resolver" id="resolver" aria-labelledby="resolver-title">
+            <div class="resolver-heading">
+                <div>
+                    <p class="eyebrow">01 / CHECK A LINK</p>
+                    <h2 id="resolver-title">Drop it here.</h2>
+                </div>
+                <span class="ready-label"><span class="ready-dot"></span> READY</span>
+            </div>
 
-    <section class="info-grid" aria-label="About ESR">
-      <article class="info-card">
-        <span class="info-index">01 / THE ROUTE</span>
-        <h2>Three stops, clearly marked.</h2>
-        <ol class="route-steps">
-          <li><span>01</span><div><strong>Paste</strong><small>Drop in a public link.</small></div></li>
-          <li><span>02</span><div><strong>Verify</strong><small>Complete the quick security check.</small></div></li>
-          <li><span>03</span><div><strong>Review</strong><small>Check the destination before opening.</small></div></li>
-        </ol>
-      </article>
-      <article class="info-card" id="integrations">
-        <span class="info-index">02 / WHAT ESR CAN CHECK</span>
-        <h2 id="providerHeading">Supported services</h2>
-        <p id="providerSummary">Loading current integration status…</p>
-        <div id="providerList" class="provider-list" aria-live="polite"></div>
-      </article>
-      <details class="info-card help-card">
-        <summary><span><span class="info-index">03 / IF SOMETHING STICKS</span><strong>Verification troubleshooting</strong></span><span class="details-chevron" aria-hidden="true">⌄</span></summary>
-        <div class="help-content">
-          <p>If the check does not load, enable JavaScript and allow <code>challenges.cloudflare.com</code> in your browser or content blocker. Update the browser, then reload ESR.</p>
-          <p>If the widget says the domain is not authorized, the site owner needs to add <code>esr-jwr8.onrender.com</code> to the Turnstile widget’s allowed hostnames.</p>
-          <p>For a code shown inside the widget, use the message beside the input or send ESR support the code. Do not send anyone your Turnstile token or secret key.</p>
-        </div>
-      </details>
-    </section>
-  </main>
+            <form id="bypassForm" novalidate>
+                <label for="urlInput">Public link</label>
+                <div class="input-row">
+                    <input id="urlInput" type="url" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="https://short.link/…" required>
+                    <button class="paste-button" id="pasteButton" type="button">Paste</button>
+                </div>
+                <div id="turnstileWidget" class="turnstile-widget" hidden></div>
+                <div class="form-actions">
+                    <button class="submit-button" id="bypassButton" type="submit">
+                        <span id="buttonText">Find destination</span><span aria-hidden="true">↗</span>
+                    </button>
+                    <button class="clear-button" id="clearButton" type="button">Clear</button>
+                </div>
+            </form>
+            <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
 
-  <footer>
-    <a class="footer-brand" href="/">ESR<span>.</span></a>
-    <span>Follow the route. Keep the choice.</span>
-    <span id="year"></span>
-  </footer>
+            <section id="resultCard" class="result-card" aria-live="polite" hidden>
+                <div class="result-topline"><span class="result-marker"></span><span id="resultHeading">DESTINATION FOUND</span></div>
+                <a id="destinationLink" class="destination-link" target="_blank" rel="noopener noreferrer"></a>
+                <div class="result-bottom">
+                    <p><span>HTTP</span><strong id="httpStatus">—</strong></p>
+                    <p><span>HOPS</span><strong id="redirectCount">—</strong></p>
+                    <button class="copy-button" id="copyButton" type="button">Copy address</button>
+                    <a class="open-button" id="openButton" target="_blank" rel="noopener noreferrer">Open ↗</a>
+                </div>
+            </section>
+
+            <div class="resolver-note"><span>HTTP / HTTPS</span><i></i><span>Public redirects</span><i></i><span>No account</span></div>
+        </section>
+
+        <section class="how-section" aria-labelledby="how-title">
+            <div class="section-kicker"><span>02</span><span>THE SHORT VERSION</span></div>
+            <div class="how-copy"><h2 id="how-title">Three steps.<br>One clearer click.</h2><p>ESR checks the route and gives you the final public address. You choose what to do next.</p></div>
+            <ol class="steps">
+                <li><span class="step-number">01</span><div><h3>Paste the link</h3><p>Use any public HTTP or HTTPS URL.</p></div></li>
+                <li><span class="step-number">02</span><div><h3>Let ESR follow it</h3><p>Complete the quick verification, then ESR checks the public redirect chain.</p></div></li>
+                <li><span class="step-number">03</span><div><h3>Choose your next move</h3><p>Review the destination, copy it, or open it yourself.</p></div></li>
+            </ol>
+        </section>
+
+        <section class="release-row" id="install">
+            <div class="release-index">03 / BROWSER TOOL</div>
+            <div class="release-copy"><h2>Take ESR with you.</h2><p>Add the free userscript to a userscript manager. A small ESR button will appear on pages where it can help.</p></div>
+            <a class="outline-link" href="/esr.user.js">Install userscript <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <section class="release-row developer-row" id="developers">
+            <div class="release-index">04 / FOR BUILDERS</div>
+            <div class="release-copy"><h2>Build with the resolver.</h2><p>Send JSON to the public API. It follows the same URL and network safety checks as the website.</p></div>
+            <a class="outline-link" href="/docs/api">Read API docs <span aria-hidden="true">↗</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="wordmark footer-wordmark" href="/" aria-label="ESR home"><span class="wordmark-mark" aria-hidden="true">↗</span><span>ESR</span></a>
+        <p>Check the route. Make the call.</p>
+        <span>© <span id="year"></span> ESR</span>
+    </footer>
 </body>
 </html>
+

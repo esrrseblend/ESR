@@ -5,7 +5,6 @@ const { validateUrl } = require("../utils/urlValidator");
 const { processRedirect } = require("../services/redirectService");
 const { requireTurnstile } = require("../middleware/turnstile");
 const { bypassLimiter } = require("../middleware/rateLimiter");
-const { detectProvider } = require("../services/providerService");
 
 router.post("/bypass", bypassLimiter, requireTurnstile, async (req, res) => {
     const validation = validateUrl(req.body?.url);
@@ -18,20 +17,13 @@ router.post("/bypass", bypassLimiter, requireTurnstile, async (req, res) => {
     }
 
     try {
-        const provider = detectProvider(validation.url);
         const result = await processRedirect(validation.url);
 
         return res.json({
             success: true,
             destination: result.destination,
             statusCode: result.statusCode,
-            redirects: result.redirects,
-            provider: provider ? {
-                id: provider.id,
-                name: provider.name,
-                integrationType: provider.integrationType,
-                description: provider.description
-            } : null
+            redirects: result.redirects
         });
     } catch {
         return res.status(422).json({
@@ -42,3 +34,4 @@ router.post("/bypass", bypassLimiter, requireTurnstile, async (req, res) => {
 });
 
 module.exports = router;
+

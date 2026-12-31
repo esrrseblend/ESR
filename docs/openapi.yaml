@@ -1,0 +1,82 @@
+openapi: 3.1.0
+info:
+  title: ESR Public Link Resolution API
+  version: 1.0.0
+  description: Resolve public HTTP and HTTPS redirect chains with ESR.
+servers:
+  - url: https://esr-jwr8.onrender.com
+paths:
+  /api/v1/resolve:
+    post:
+      operationId: resolvePublicLink
+      summary: Resolve a public link
+      description: Public endpoint. Limited to 10 requests per minute per IP address. Does not require an API key or Turnstile token.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [url]
+              properties:
+                url:
+                  type: string
+                  format: uri
+                  description: Complete HTTP or HTTPS URL to inspect.
+            example:
+              url: https://short.example/abc
+      responses:
+        "200":
+          description: Destination resolved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResolveSuccess"
+        "400":
+          description: Invalid or unsupported URL.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: ESR could not process the link.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    ResolveSuccess:
+      type: object
+      required: [success, destination, statusCode, redirects]
+      properties:
+        success:
+          type: boolean
+          const: true
+        destination:
+          type: string
+          format: uri
+        statusCode:
+          type: integer
+          minimum: 100
+          maximum: 599
+        redirects:
+          type: integer
+          minimum: 0
+    Error:
+      type: object
+      required: [success, error]
+      properties:
+        success:
+          type: boolean
+          const: false
+        error:
+          type: string
+
